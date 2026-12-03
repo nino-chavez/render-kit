@@ -171,7 +171,9 @@ ripple, `type` frames the field, `scroll`/`annotate`/`navigate` hold near full-f
 
 An app can replace the video look (caption layout, type, brand colors) with
 `--template <html>`. The template must keep the default's interface: read `window.RENDER_DATA`,
-expose `window.__seek(p)` for p in [0,1], and resolve `window.__ready`. The default stays
+expose `window.__seek(p)` for p in [0,1], and resolve `window.__ready`. `RENDER_DATA.captionIn`
+(`{ start, end }`) is the stock caption fade in the same [0,1] progress: 0.2 s to 0.5 s into every
+step, whatever its length. A custom template may use its own timing. The default stays
 `templates/walkthrough/motion.html`. `--template portrait` selects the stock phone-tutorial look
 (`templates/walkthrough/motion-portrait.html`) by name; any other value is still a path. Pair it
 with `--tokens <file.json|file.css>` to recolor it — a JSON object of CSS custom-property values
@@ -200,11 +202,17 @@ with `node lib/video-timeline.mjs --selftest`). Check that pacing before spendin
 render-kit walkthrough create-tournament.interactive.json --emit video --plan
 ```
 
-`--plan` prints one row per step (start, duration, frames, kind, caption) and the total, then
+`--plan` prints one row per step (start, duration, frames, read, kind, caption) and the total, then
 exits. It renders nothing and needs neither ffmpeg nor `--out`. To change a step's time, change
-its caption.
+its caption. `read` is how long the caption is fully visible, in seconds. It is `-` for a step with
+no caption, and for a custom template, which sets its own caption timing.
 
-Every video render also writes `<name>.timeline.json` beside the mp4:
+A missing still stops both emitters and `--plan`. A video render also stops on a script error, a
+failed request (including a web font), an HTTP error, or an image that does not decode. The error
+names the step, and no video or sidecar is written. `npm run test:render` plants each failure.
+
+Every video render also writes two files beside the mp4. `<name>.sheet.png` is a contact sheet: the
+last frame of each step, left to right, then down. `<name>.timeline.json` holds the timing:
 
 ```json
 { "label": "create-tournament", "title": "Create Tournament", "video": "create-tournament.mp4",
