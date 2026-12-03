@@ -43,7 +43,7 @@ render-kit walkthrough create-tournament.interactive.json --emit interactive \
 # check each step's timing first: prints a table, renders nothing
 render-kit walkthrough create-tournament.interactive.json --emit video --plan
 
-# motion video over the stills (Ken-Burns push + spotlight + captions; silent; also writes create-tournament.timeline.json)
+# motion video over the stills (Ken-Burns push + spotlight + captions; silent; also writes create-tournament.timeline.json and create-tournament.sheet.png)
 render-kit walkthrough create-tournament.interactive.json --emit video --out out/create-tournament.mp4 --canvas 1920x1080
 
 # stock portrait tutorial look for a phone app, recolored to the app's brand

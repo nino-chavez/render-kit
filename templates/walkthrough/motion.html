@@ -115,7 +115,7 @@ window.__seek = function (p) {
   // Spotlight dims in over the first third, then holds.
   spot.style.opacity = ramp(p, 0.08, 0.30);
   // Caption fades + rises in after the establishing beat.
-  const cp = ramp(p, 0.12, 0.32);
+  const cp = ramp(p, S.captionIn?.start ?? 0.12, S.captionIn?.end ?? 0.32);
   cap.style.opacity = cp;
   cap.style.transform = 'translateY(' + lerp(10, 0, cp) + 'px)';
   // Ripple: one expand-and-fade pulse mid-clip.

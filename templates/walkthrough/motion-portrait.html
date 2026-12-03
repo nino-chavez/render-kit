@@ -120,7 +120,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 window.__seek = function (p) {
   still.style.transform = 'scale(' + lerp(1.0, m.scale, easeOut(Math.min(1, p / 0.85))) + ')';
   spot.style.opacity = ramp(p, 0.08, 0.30);
-  const cp = ramp(p, 0.04, 0.22);
+  const cp = ramp(p, S.captionIn?.start ?? 0.04, S.captionIn?.end ?? 0.22);
   cap.style.opacity = cp;
   cap.style.transform = 'translateY(' + lerp(14, 0, easeOut(cp)) + 'px)';
   barFill.style.width = ((index + Math.min(1, p)) / count * 100) + '%';
