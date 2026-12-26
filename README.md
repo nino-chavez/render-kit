@@ -285,6 +285,14 @@ render-kit mockup spec.json --out-dir ./mockups
 
 Places print files on a crewneck or tee photo, scaled from the real garment's chest width. Spec format and limits: [`templates/mockup/README.md`](templates/mockup/README.md).
 
+### Halftones for DTF
+
+```bash
+render-kit halftone photo.jpg --width-in 11 --ink '#ffffff' --on dark --out print.png
+```
+
+Turns a photo into one-ink dots with hard edges and a minimum dot size. Options and limits: [`docs/halftone.md`](docs/halftone.md).
+
 ### Print assets (with DPI metadata)
 
 ```bash
