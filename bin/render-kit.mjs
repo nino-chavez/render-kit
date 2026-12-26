@@ -8,6 +8,7 @@ import process from 'node:process'
 import { runWalkthrough } from '../lib/walkthrough-cmd.mjs'
 import { runClips } from '../lib/clips-cmd.mjs'
 import { runMockup } from '../lib/mockup-cmd.mjs'
+import { runHalftone } from '../lib/halftone-cmd.mjs'
 
 // Parse CLI arguments
 function parseArgs(args) {
@@ -77,6 +78,8 @@ Usage:
                                                   (run \`render-kit clips --help\`)
   render-kit mockup <spec.json> --out-dir <dir>   put print files on a garment at true size
                                                   (run \`render-kit mockup --help\`)
+  render-kit halftone <photo> --out <file.png>    turn a photo into one-ink dots for DTF
+                                                  (run \`render-kit halftone --help\`)
 
 Options:
   --data <file.json>        Inject JSON data (exposed as RENDER_DATA global)
@@ -113,6 +116,10 @@ async function main() {
   }
   if (process.argv[2] === 'mockup') {
     await runMockup(process.argv.slice(3))
+    return
+  }
+  if (process.argv[2] === 'halftone') {
+    await runHalftone(process.argv.slice(3))
     return
   }
 
