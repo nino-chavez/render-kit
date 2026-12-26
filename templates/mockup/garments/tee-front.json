@@ -1,0 +1,12 @@
+{
+  "image": "tee-front.webp",
+  "width": 928,
+  "height": 1152,
+  "chest": {
+    "y": 505,
+    "left": 222,
+    "right": 697
+  },
+  "centerX": 459.5,
+  "collarY": 310
+}

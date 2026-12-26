@@ -1,0 +1,12 @@
+{
+  "image": "crewneck-front.webp",
+  "width": 928,
+  "height": 1152,
+  "chest": {
+    "y": 572,
+    "left": 222,
+    "right": 707
+  },
+  "centerX": 464.5,
+  "collarY": 256
+}
