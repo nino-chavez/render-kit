@@ -277,6 +277,14 @@ render-kit templates/highlight-intro.html \
   --variants teams.json
 ```
 
+### Garment mockups at true size
+
+```bash
+render-kit mockup spec.json --out-dir ./mockups
+```
+
+Places print files on a crewneck or tee photo, scaled from the real garment's chest width. Spec format and limits: [`templates/mockup/README.md`](templates/mockup/README.md).
+
 ### Print assets (with DPI metadata)
 
 ```bash

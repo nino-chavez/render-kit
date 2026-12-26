@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, rmSync, mkdirSync, existsSync } from 'node
 import process from 'node:process'
 import { runWalkthrough } from '../lib/walkthrough-cmd.mjs'
 import { runClips } from '../lib/clips-cmd.mjs'
+import { runMockup } from '../lib/mockup-cmd.mjs'
 
 // Parse CLI arguments
 function parseArgs(args) {
@@ -74,6 +75,8 @@ Usage:
                                                   (run \`render-kit walkthrough --help\`)
   render-kit clips <manifest.json> ...            cut scenes from a recording for hype/sizzle
                                                   (run \`render-kit clips --help\`)
+  render-kit mockup <spec.json> --out-dir <dir>   put print files on a garment at true size
+                                                  (run \`render-kit mockup --help\`)
 
 Options:
   --data <file.json>        Inject JSON data (exposed as RENDER_DATA global)
@@ -106,6 +109,10 @@ async function main() {
   }
   if (process.argv[2] === 'clips') {
     await runClips(process.argv.slice(3))
+    return
+  }
+  if (process.argv[2] === 'mockup') {
+    await runMockup(process.argv.slice(3))
     return
   }
 

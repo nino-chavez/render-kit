@@ -1,0 +1,12 @@
+{
+  "image": "tee-back.webp",
+  "width": 928,
+  "height": 1152,
+  "chest": {
+    "y": 540,
+    "left": 220,
+    "right": 701
+  },
+  "centerX": 460.5,
+  "collarY": 253
+}
